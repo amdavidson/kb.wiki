@@ -1,12 +1,12 @@
 # Install Debian 10
 Just use generic Digital Ocean Instance with public keys pre-configured
 
-## Update
+## Update System
 ```
 apt update && apt upgrade -y
 ```
 
-## Utilities
+## Install Utilities
 
 ### Generic
 ```
