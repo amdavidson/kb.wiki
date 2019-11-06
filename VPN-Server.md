@@ -4,17 +4,20 @@ Just use generic Digital Ocean Instance with public keys pre-configured
 ## Update
 `apt update && apt upgrade -y`
 
-## User Config
-Log in as root: 
-`adduser amd`
-
 ## Utilities
+
 ### Generic
-`sudo apt install mosh neovim`
+`sudo apt install mosh neovim curl stow`
+
 ### UFW
 `sudo apt install ufw
 sudo ufw allow ssh
 sudo ufw allow mosh`
+
+## User Config
+Log in as root: 
+    `adduser amd`
+
 
 # Wireguard
 ## Install Wireguard
