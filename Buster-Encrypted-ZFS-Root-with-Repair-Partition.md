@@ -1,0 +1,3 @@
+After booting from a Buster Live USB do the following...
+
+# Partition the Disks
