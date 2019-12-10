@@ -29,9 +29,67 @@ mkfs.ext4 ${DISK}-part3
 mount ${DISK}-part3 /mnt
 ```
 
-# Bootstrap the recovery partition
+# Create the recovery partition
+
+## Bootstrap the recovery partition
 
 ```
 debootstrap buster /mnt
 ```
 
+## Prep the recovery system
+
+```
+echo "ari-recovery" > /mnt/etc/hostname
+
+vi /mnt/etc/hosts
+# Add a line:
+# 127.0.1.1       ari-recovery
+
+ip addr show
+# determine the name of the interface
+
+vi /mnt/etc/network/interfaces.d/NAME
+# auto NAME
+# iface NAME inet dhcp
+
+vi /mnt/etc/apt/sources.list
+# deb http://deb.debian.org/debian buster main contrib
+# deb-src http://deb.debian.org/debian buster main contrib
+
+vi /mnt/etc/apt/sources.list.d/buster-backports.list
+# deb http://deb.debian.org/debian buster-backports main contrib
+# deb-src http://deb.debian.org/debian buster-backports main contrib
+
+vi /mnt/etc/apt/preferences.d/90_zfs
+# Package: libnvpair1linux libuutil1linux libzfs2linux libzfslinux-dev libzpool2linux python3-pyzfs pyzfs-doc spl spl-dkms zfs-dkms zfs-dracut zfs-initramfs zfs-test zfsutils-linux zfsutils-linux-dev zfs-zed
+# Pin: release n=buster-backports
+# Pin-Priority: 990
+```
+
+## Bind Mounts
+
+```
+mount --rbind /dev  /mnt/dev
+mount --rbind /proc /mnt/proc
+mount --rbind /sys  /mnt/sys
+```
+
+## Chroot
+
+```
+chroot /mnt /usr/bin/env DISK=$DISK bash --login
+```
+
+## Install required utilities
+
+```
+ln -s /proc/self/mounts /etc/mtab
+apt update
+
+apt install --yes locales
+dpkg-reconfigure locales
+dpkg-reconfigure tzdata
+apt install --yes dpkg-dev linux-headers-amd64 linux-image-amd64
+apt install --yes zfs-initramfs
+apt install --yes cryptsetup
